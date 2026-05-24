@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sanjay Dayina - DevOps Engineer | Cloud, CI/CD & Automation Specialist">
+  <title>Sanjay Dayina | DevOps Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --text: #e6e6ea;
+      --accent: #00f5d4;
+      --accent-dark: #00b89c;
+      --glass: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.1);
+      --font: 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      opacity: 0.6;
+    }
+
+    .navbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 5%;
+      position: fixed; top: 0; width: 100%;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-weight: 700; font-size: 1.5rem; color: var(--accent); letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--text); text-decoration: none; font-weight: 500; transition: 0.3s; position: relative; }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+      background: var(--accent); transition: 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+    .menu-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+
+    .section { min-height: 100vh; padding: 8rem 5% 4rem; display: flex; flex-direction: column; justify-content: center; }
+    .section-title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 2.5rem; color: var(--accent); font-weight: 600; }
+    
+    .card.glass {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      padding: 1.8rem;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+    }
+    .card.glass:hover { transform: translateY(-6px); box-shadow: 0 15px 40px rgba(0,245,212,0.15); border-color: rgba(0,245,212,0.3); }
+    .card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; color: #fff; }
+    .card p, .card ul { color: rgba(230,230,234,0.85); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; }
+    .hero-content { max-width: 850px; }
+    .glitch-text { font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 800; margin-bottom: 0.8rem; line-height: 1.1; }
+    .subtitle { font-size: clamp(1rem, 2vw, 1.35rem); opacity: 0.85; margin-bottom: 2.5rem; max-width: 600px; }
+    .hero-cta { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.85rem 1.8rem; border-radius: 10px; text-decoration: none; font-weight: 600;
+      transition: all 0.3s ease; border: 1px solid var(--border); cursor: pointer; font-size: 1rem;
+    }
+    .btn.primary { background: var(--accent); color: #0a0a0f; border: none; }
+    .btn.primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,245,212,0.3); }
+    .btn.secondary { background: transparent; color: var(--text); }
+    .btn.secondary:hover { background: rgba(255,255,255,0.08); border-color: var(--accent); color: var(--accent); }
+
+    .tech-stack { font-size: 0.9rem; color: var(--accent); margin-bottom: 0.8rem; font-weight: 500; }
+    ul { padding-left: 1.2rem; margin-top: 0.5rem; }
+    li { margin: 0.5rem 0; }
+    .center { text-align: center; align-items: center; }
+    .contact-links { display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
+
+    footer { text-align: center; padding: 3rem 5%; font-size: 0.9rem; opacity: 0.7; border-top: 1px solid var(--border); margin-top: 4rem; }
+
+    @media (max-width: 768px) {
+      .nav-links { 
+        display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; 
+        background: rgba(10,10,15,0.95); backdrop-filter: blur(10px); padding: 1.5rem; 
+        border-bottom: 1px solid var(--border); gap: 1.5rem; text-align: center; 
+      }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+      .section { padding: 6rem 5% 3rem; }
+      .card.glass { padding: 1.4rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto; }
+      .card.glass:hover { transform: none; }
+      #bg-canvas { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <nav class="navbar">
+    <div class="logo">SD.</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+  </nav>
+
+  <main>
+    <section id="hero" class="section">
+      <div class="hero-content">
+        <h1 class="glitch-text">SANJAY DAYINA</h1>
+        <p class="subtitle">DevOps Engineer | Cloud & CI/CD Automation Specialist</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn primary">View Work</a>
+          <a href="#contact" class="btn secondary">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2 class="section-title">About</h2>
+      <div class="card glass">
+        <p>Computer Science graduate with hands-on experience in DevOps practices, cloud deployments, and CI/CD pipeline automation. Skilled in AWS, Linux, Docker, Jenkins, and Git, with practical experience building automated build and deployment workflows. Familiar with containerization, monitoring tools, and Infrastructure as Code using Terraform. Passionate about improving application delivery, automating operational tasks, and supporting reliable deployments in cloud environments.</p>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2 class="section-title">Tech Stack</h2>
+      <div class="grid">
+        <div class="card glass"><h3>☁️ Cloud Platforms</h3><p>AWS (EC2, S3, VPC, IAM)</p></div>
+        <div class="card glass"><h3>📦 Containers & Orchestration</h3><p>Docker, Kubernetes (Basic)</p></div>
+        <div class="card glass"><h3>🛠️ IaC & DevOps</h3><p>Terraform (Basic), Jenkins, GitHub Actions</p></div>
+        <div class="card glass"><h3>🔗 CI/CD & Build</h3><p>Maven, Nexus, SonarQube, Tomcat</p></div>
+        <div class="card glass"><h3>🐙 Version Control</h3><p>Git, GitHub, Bitbucket</p></div>
+        <div class="card glass"><h3>📊 Monitoring & Linux</h3><p>Linux Administration, Grafana, CI/CD Pipelines</p></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2 class="section-title">Projects</h2>
+      <div class="grid">
+        <div class="card glass">
+          <h3>Frontend App Deployment via Jenkins CI/CD on AWS</h3>
+          <p class="tech-stack">AWS(EC2, S3) • Jenkins • Docker • Git</p>
+          <ul>
+            <li>Built automated CI/CD pipeline to deploy frontend app on AWS</li>
+            <li>Configured Jenkins pipelines for build, test & deployment automation</li>
+            <li>Containerized with Docker for consistent environments</li>
+            <li>Used S3 for static assets & EC2 for hosting</li>
+          </ul>
+        </div>
+        <div class="card glass">
+          <h3>CI/CD Pipeline for Java Web Application</h3>
+          <p class="tech-stack">Jenkins • Git • Maven • Nexus • SonarQube • Tomcat</p>
+          <ul>
+            <li>Designed Jenkins pipelines for auto-fetch, build & deploy</li>
+            <li>Integrated SonarQube for code quality & security checks</li>
+            <li>Used Maven & Nexus for build automation & artifact storage</li>
+            <li>Implemented rollback mechanisms for failed deployments</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <h2 class="section-title">Education</h2>
+      <div class="grid">
+        <div class="card glass">
+          <h3>B.Tech in CSE & AIML</h3>
+          <p>Kalasalingam Academy of Research and Education | 2021 – 2025</p>
+          <p>GPA: 7.63</p>
+        </div>
+        <div class="card glass">
+          <h3>Higher Secondary (12th Grade)</h3>
+          <p>Katheru Higher Secondary School | 2019 – 2021</p>
+          <p>Score: 95.1%</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section center">
+      <h2 class="section-title">Contact</h2>
+      <div class="card glass">
+        <p>Let’s build reliable, automated cloud infrastructure together.</p>
+        <div class="contact-links">
+          <a href="mailto:sanjaydayina@gmail.com" class="btn">📧 Email</a>
+          <a href="tel:+919491021333" class="btn">📞 Call</a>
+          <a href="https://www.linkedin.com/in/sanjay-dayina-628770301" target="_blank" class="btn">🔗 LinkedIn</a>
+          <a href="https://github.com/dayina04" target="_blank" class="btn">🐙 GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Sanjay Dayina. Built with precision & passion.</p>
+  </footer>
+
+  <!-- External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <!-- Inline Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Mobile Menu Toggle
+      const menuToggle = document.querySelector('.menu-toggle');
+      const navLinks = document.querySelector('.nav-links');
+      menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+      navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+
+      // Three.js 3D Background
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion) {
+        const canvas = document.getElementById('bg-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        const geometry = new THREE.IcosahedronGeometry(3, 1);
+        const material = new THREE.MeshBasicMaterial({ color: '#00f5d4', wireframe: true, transparent: true, opacity: 0.25 });
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        camera.position.z = 6;
+        let mouseX = 0, mouseY = 0;
+        window.addEventListener('mousemove', (e) => {
+          mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+          mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        let animationId;
+        function animate() {
+          animationId = requestAnimationFrame(animate);
+          mesh.rotation.x += 0.002;
+          mesh.rotation.y += 0.003;
+          mesh.rotation.x += mouseY * 0.005;
+          mesh.rotation.y += mouseX * 0.005;
+          renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+      }
+
+      // GSAP Scroll Animations
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.utils.toArray('.card.glass').forEach((card, i) => {
+        gsap.from(card, {
+          scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' },
+          y: 40, opacity: 0, duration: 0.7, delay: (i % 3) * 0.15, ease: 'power2.out'
+        });
+      });
+
+      gsap.utils.toArray('.section-title').forEach(title => {
+        gsap.from(title, {
+          scrollTrigger: { trigger: title, start: 'top 80%' },
+          x: -40, opacity: 0, duration: 0.6, ease: 'power2.out'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
